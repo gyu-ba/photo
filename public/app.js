@@ -141,5 +141,5 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
 // 글꼴이 있어야 프레임 글자가 제대로 그려집니다
 const boot = () => { chips('#timers', [[3, '3초'], [5, '5초'], [10, '10초']], 'timer'); looks(); preview(); };
 frameButtons();
-Promise.race([Promise.all([document.fonts.load('40px "Yeon Sung"', '심심네컷'), document.fonts.load('40px "Gowun Dodum"', '2026.')]), wait(4000)]).then(boot, boot);
+Promise.race([Promise.all([document.fonts.load('40px "Nanum Pen"', '심심네컷'), document.fonts.load('40px "Gowun Dodum"', '2026.')]), wait(4000)]).then(boot, boot);
 })();

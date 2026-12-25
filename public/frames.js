@@ -14,8 +14,8 @@ const Booth = (() => {
   const filter = (src, k, seed = 1) => fx && LOOKS[k].o ? fx.draw(src, { ...LOOKS[k].o, seed }) : src;
 
   // 화면용 글꼴에 없는 글자를 입력하면 전체 글꼴을 그때 불러옵니다
-  const HAND = '"Yeon Sung", "Yeon Sung Full", sans-serif';
-  const font = s => Promise.race([document.fonts.load('40px "Yeon Sung Full"', s || ' ').catch(() => {}), new Promise(r => setTimeout(r, 6000))]);
+  const HAND = '"Nanum Pen", "Nanum Pen Full", sans-serif';
+  const font = s => Promise.race([document.fonts.load('40px "Nanum Pen Full"', s || ' ').catch(() => {}), new Promise(r => setTimeout(r, 6000))]);
   const fit = (c, s, size, max) => { c.font = `${size}px ${HAND}`; const w = c.measureText(s).width; if (w > max) c.font = `${size * max / w}px ${HAND}`; };
 
   async function compose({ frame, shots = [], look = 'none', scale = 1, title, caption }) {
@@ -30,8 +30,8 @@ const Booth = (() => {
     }));
     c.drawImage(im, 0, 0, 1080, 1920);
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.globalCompositeOperation = 'multiply';
-    at(F.title, () => { c.fillStyle = '#8f1d22'; fit(c, title, 150, 520); c.fillText(title, 0, 8); });
-    at(F.cells[F.date], () => { c.fillStyle = '#5a3a30'; fit(c, caption, 46, 370); c.fillText(caption, 0, CH / 2 + 48); });
+    at(F.title, () => { c.fillStyle = '#8f1d22'; fit(c, title, 196, 510); c.fillText(title, 0, 6); });
+    at(F.cells[F.date], () => { c.fillStyle = '#5a3a30'; fit(c, caption, 64, 370); c.fillText(caption, 0, CH / 2 + 48); });
     return o;
   }
   return { FRAMES, PW, PH, compose, filter, mk, canFilter: () => !!fx };
