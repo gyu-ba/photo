@@ -3,6 +3,7 @@ const { FRAMES, PW, PH, compose, filter, mk, canFilter } = Booth, $ = id => docu
 const S = { frame: 'fir', look: canFilter() ? 'hearth' : 'none', shots: [], timer: 5, facing: 'user', source: 'camera', retake: null };
 const now = new Date(), date = `${now.getFullYear()}. ${now.getMonth() + 1}. ${now.getDate()}.`;
 const raw = mk(PW, PH); let mirror = true, raf = 0, lastLive = 0;
+S.title = '심심네컷'; S.caption = date;
 let stream = null, run = 0, audio = null, blob = null, url = null, built = 0;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
@@ -25,7 +26,7 @@ function frameButtons() {
 const mark = () => { document.body.dataset.frame = S.frame; document.querySelectorAll('[data-frames] button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === S.frame)); };
 const offline = '프레임을 불러오지 못했어요. 연결을 확인하고 프레임을 다시 눌러 주세요.';
 async function preview() {
-  const k = S.frame; try { const c = await compose({ frame: k, scale: .5, date }); if (k !== S.frame) return; const p = $('preview'); p.width = c.width; p.height = c.height; p.getContext('2d').drawImage(c, 0, 0); if ($('startMsg').textContent === offline) $('startMsg').textContent = ''; }
+  const k = S.frame; try { const c = await compose({ frame: k, scale: .5, title: S.title, caption: S.caption }); if (k !== S.frame) return; const p = $('preview'); p.width = c.width; p.height = c.height; p.getContext('2d').drawImage(c, 0, 0); if ($('startMsg').textContent === offline) $('startMsg').textContent = ''; }
   catch { $('startMsg').textContent = offline; }
 }
 
@@ -98,21 +99,29 @@ async function picked() {
 // ── 결과 ──
 function finish() { S.retake = null; show('result'); develop(true); }
 async function develop(first) {
-  const me = ++built; let c; try { c = await compose({ ...S, date }); } catch { $('saveMsg').textContent = offline; return; }
+  const me = ++built; $('save').disabled = true; let c; try { c = await compose(S); } catch { if (me === built) { $('saveMsg').textContent = offline; $('save').disabled = !blob; } return; }
   if (me !== built) return;
   const b = await new Promise(r => c.toBlob(r, 'image/jpeg', .94)); if (me !== built) return;
-  blob = b; const old = url; url = URL.createObjectURL(b); const p = $('print'); p.src = url; if (old) setTimeout(() => URL.revokeObjectURL(old), 2000);
+  blob = b; $('save').disabled = false; const old = url; url = URL.createObjectURL(b); const p = $('print'); p.src = url; if (old) setTimeout(() => URL.revokeObjectURL(old), 2000);
   if (first) { p.classList.remove('out'); void p.offsetWidth; p.classList.add('out'); }
   $('retakes').replaceChildren(...S.shots.map((s, i) => { const x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', `${i + 1}번째 사진 다시`); x.append(copy(filter(s, S.look, i + 1), .3)); x.onclick = () => { S.retake = i; S.source === 'album' ? pick(false) : enterShoot(); }; return x; }));
 }
 async function save() {
   if (!blob) return;
-  const name = `빤지네컷_${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}.jpg`, file = new File([blob], name, { type: 'image/jpeg' });
+  const name = `심심네컷_${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}.jpg`, file = new File([blob], name, { type: 'image/jpeg' });
   if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   const a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); $('saveMsg').textContent = '저장했어요. 파일이 안 보이면 사진을 길게 눌러 저장하세요.';
 }
 function reset() { S.shots = []; S.retake = null; blob = null; $('startMsg').textContent = ''; $('album').textContent = '앨범에서 고르기'; preview(); show('start'); }
 const looks = () => chips('[data-looks]', Object.entries(LOOKS).filter(([k]) => canFilter() || k === 'none').map(([k, f]) => [k, f.name]), 'look', () => { if (!$('result').hidden) develop(); else if (!$('shoot').hidden) [0, 1, 2, 3].forEach(i => S.shots[i] && i !== S.retake && $('slots').children[i].replaceChildren(copy(filter(S.shots[i], S.look, i + 1), .3))); });
+
+// 문구: 입력이 잠깐 멈추면 사진에 반영합니다
+let typing = 0;
+for (const k of ['title', 'caption']) {
+  $(k).value = S[k];
+  $(k).oninput = () => { S[k] = $(k).value.trim(); built++; $('save').disabled = true; clearTimeout(typing); typing = setTimeout(develop, 350); };
+  $(k).onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) $(k).blur(); };
+}
 
 $('go').onclick = () => { S.shots = []; S.retake = null; $('startMsg').textContent = ''; $('album').textContent = '앨범에서 고르기'; enterShoot(); };
 $('album').onclick = () => { S.retake = null; pick(true); };
@@ -132,5 +141,5 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
 // 글꼴이 있어야 프레임 글자가 제대로 그려집니다
 const boot = () => { chips('#timers', [[3, '3초'], [5, '5초'], [10, '10초']], 'timer'); looks(); preview(); };
 frameButtons();
-Promise.race([Promise.all([document.fonts.load('40px "Yeon Sung"', '빤지네컷'), document.fonts.load('40px "Gowun Dodum"', '2026.')]), wait(4000)]).then(boot, boot);
+Promise.race([Promise.all([document.fonts.load('40px "Yeon Sung"', '심심네컷'), document.fonts.load('40px "Gowun Dodum"', '2026.')]), wait(4000)]).then(boot, boot);
 })();

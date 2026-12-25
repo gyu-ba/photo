@@ -1,5 +1,6 @@
 @font-face{font-family:"Yeon Sung";src:url(fonts/display.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Gowun Dodum";src:url(fonts/body.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Yeon Sung Full";src:url(fonts/display-full.woff2) format("woff2");font-display:swap}
 :root{--paper:#f5ead3;--sunk:#e6d6b6;--ink:#43201b;--soft:#77544a;--berry:#96191f;--lamp:#f2bd62}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
@@ -30,12 +31,16 @@ button:disabled{opacity:.5;cursor:default}
 .frames img{display:block;width:100%;aspect-ratio:1.25;object-fit:cover;object-position:50% 8%;border-radius:3px;margin-bottom:6px;background:var(--sunk)}
 .frames [aria-pressed=true] img{outline:3px solid var(--berry);outline-offset:3px}
 .frames [aria-pressed=true]{color:var(--berry)}
+.texts{display:grid;gap:8px}
+.texts label{display:grid;grid-template-columns:52px 1fr;align-items:center;font-size:16px}
+.texts input{width:100%;min-width:0;min-height:46px;padding:4px 12px;border:1.5px solid #b99c78;border-radius:4px;background:#fffaf0;color:var(--ink);font:22px "Yeon Sung","Yeon Sung Full",sans-serif}
+.texts input:focus-visible{outline:3px solid var(--lamp);outline-offset:1px}
 .retakes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .retakes button{padding:5px 5px 16px;background:#fffaf0;box-shadow:0 2px 6px rgba(60,30,10,.35)}.retakes canvas{display:block;width:100%}
 .primary{min-height:54px;padding:8px 22px;border-radius:5px;background:var(--berry);color:#fff5e0;font:26px/1.2 "Yeon Sung",sans-serif;box-shadow:0 4px 0 #5d0d13,0 10px 18px rgba(60,20,10,.3)}
 .primary:active{transform:translateY(3px);box-shadow:0 1px 0 #5d0d13}
 .quiet{min-height:48px;padding:6px 10px;font-size:16px;text-decoration:underline;text-underline-offset:5px}
-.cta{display:contents}.cta .primary{display:block;width:100%;position:sticky;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2}.cta .quiet{display:block;margin:12px auto 0}
+.cta{display:contents}.cta .primary{display:block;width:100%;position:sticky;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2}#result .cta .primary{position:static}.cta .quiet{display:block;margin:12px auto 0}
 .fine,.note{font-size:14px;text-align:center;color:var(--soft)}.fine{margin-top:4px}
 .note:empty{display:none}#startMsg{color:var(--berry);font-size:16px;margin-bottom:12px}
 #saveMsg{margin-top:6px}

@@ -1,4 +1,4 @@
-# 빤지네컷
+# 심심네컷
 
 폴라로이드 네 장으로 남기는 크리스마스 네컷 사진. 주소는 https://photo.simsimsimsim.com 입니다.
 
@@ -9,7 +9,7 @@
 - `public/frames/`: 사진 자리가 뚫린 프레임 이미지와 배경
 - `art/`: 프레임 이미지를 만든 스크립트(Blender `bpy`, Pillow, cairocffi). 사이트 실행에는 필요 없습니다. 경로는 `/home/claude/v2` 기준입니다.
 - 카메라는 https 또는 localhost에서만 켜집니다.
-- 글꼴(Yeon Sung, Gowun Dodum)은 OFL 라이선스이며, 화면에 쓰는 글자만 남긴 파일입니다. 문구에 새 글자를 넣으면 글꼴 파일을 다시 만들어야 합니다.
+- 글꼴(Yeon Sung, Gowun Dodum)은 OFL 라이선스이며, 화면에 쓰는 글자만 남긴 파일입니다. 화면 문구에 새 글자를 넣으면 다시 만들어야 합니다. `display-full.woff2`는 사용자가 적는 사진 문구용 전체 글꼴이며 필요할 때만 불러옵니다.
 
 ## 로컬 실행
 
