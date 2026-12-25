@@ -1,7 +1,7 @@
 @font-face{font-family:"Nanum Pen";src:url(fonts/display.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Gowun Dodum";src:url(fonts/body.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Nanum Pen Full";src:url(fonts/display-full.woff2) format("woff2");font-display:swap}
-:root{--paper:#f5ead3;--sunk:#e6d6b6;--ink:#43201b;--soft:#77544a;--berry:#96191f;--lamp:#f2bd62}
+:root{--pr:.5625;--va:.9333;--paper:#f5ead3;--sunk:#e6d6b6;--ink:#43201b;--soft:#77544a;--berry:#96191f;--lamp:#f2bd62}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
 html{background:#0d1610}
@@ -12,8 +12,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradi
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
 main{width:min(1040px,100%);margin:auto;padding:22px 18px calc(20px + env(safe-area-inset-bottom))}
 .split{display:grid;gap:20px;justify-items:center}
-#preview,#print{display:block;width:auto;max-width:100%;height:min(47dvh,600px);aspect-ratio:9/16;box-shadow:0 0 0 7px var(--paper),0 14px 34px rgba(5,5,0,.65)}
-#print{height:min(76dvh,860px);-webkit-touch-callout:default}
+#preview,#print{display:block;width:auto;height:min(47dvh,600px,calc((100vw - 50px)/var(--pr)));aspect-ratio:var(--pr);box-shadow:0 0 0 7px var(--paper),0 14px 34px rgba(5,5,0,.65)}
+#print{height:min(76dvh,860px,calc((100vw - 50px)/var(--pr)));-webkit-touch-callout:default}
 .panel{width:100%;max-width:440px;padding:36px 20px 20px;background:url(frames/ribbon.webp) top/auto 16px repeat-x,var(--paper);border-radius:3px;box-shadow:0 12px 30px rgba(5,5,0,.55)}
 h1,h2{font-family:"Nanum Pen",sans-serif;font-weight:400;line-height:1.1;text-align:center;color:var(--berry)}
 h1{font-size:82px}h2{font-size:46px;margin-bottom:12px}
@@ -46,8 +46,8 @@ button:disabled{opacity:.5;cursor:default}
 #saveMsg{margin-top:6px}
 
 #shoot{display:flex;flex-direction:column;align-items:center;gap:11px;min-height:100dvh;justify-content:center;padding-block:14px}
-.window{width:min(100%,calc((100dvh - 390px)*.9333));min-width:210px;padding:13px 13px 0;background:var(--paper);box-shadow:0 14px 34px rgba(5,5,0,.65)}
-.view{position:relative;overflow:hidden;aspect-ratio:560/600;background:#2c2826}
+.window{width:min(100%,calc((100dvh - 390px)*var(--va)));min-width:210px;padding:13px 13px 0;background:var(--paper);box-shadow:0 14px 34px rgba(5,5,0,.65)}
+.view{position:relative;overflow:hidden;aspect-ratio:var(--va);background:#2c2826}
 .view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .view canvas{position:absolute;inset:0;width:100%;height:100%}
 #shootMsg{min-height:50px;display:grid;place-items:center;text-align:center;font:28px/1.1 "Nanum Pen",sans-serif;padding:4px}
@@ -55,7 +55,7 @@ button:disabled{opacity:.5;cursor:default}
 #flash{position:absolute;inset:0;background:#fffaf0;opacity:0;pointer-events:none}
 #flash.on{animation:flash .45s ease-out}@keyframes flash{0%{opacity:1}100%{opacity:0}}
 .slots{list-style:none;padding:0;display:flex;gap:9px}
-.slots li{height:58px;width:48px;padding:4px 4px 11px;background:var(--paper)}
+.slots li{height:58px;width:calc(43px*var(--va) + 8px);padding:4px 4px 11px;background:var(--paper)}
 .slots li.now{box-shadow:0 0 0 3px var(--lamp),0 0 16px var(--lamp)}
 .slots li:empty::before{content:"";display:block;height:100%;background:#3a332e}
 .slots canvas{width:100%;height:100%;display:block;object-fit:cover}

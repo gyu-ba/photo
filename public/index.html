@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>심심네컷</title>
-<meta name="description" content="폴라로이드 네 장으로 남기는 크리스마스">
+<meta name="description" content="사진 네 장으로 남기는 크리스마스">
 <meta name="theme-color" content="#16241a">
 <meta property="og:title" content="심심네컷">
-<meta property="og:description" content="폴라로이드 네 장으로 남기는 크리스마스">
+<meta property="og:description" content="사진 네 장으로 남기는 크리스마스">
 <meta property="og:image" content="https://photo.simsimsimsim.com/og-sample.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -21,7 +21,8 @@
   <canvas id="preview" role="img" aria-label="고른 프레임 미리보기"></canvas>
   <section class="panel">
     <h1>심심네컷</h1>
-    <p class="lead">폴라로이드 네 장으로 남기는 크리스마스</p>
+    <p class="lead">사진 네 장으로 남기는 크리스마스</p>
+    <fieldset><legend>모양</legend><div class="chips" data-layouts></div></fieldset>
     <fieldset><legend>프레임</legend><div class="frames" data-frames></div></fieldset>
     <p class="note" id="startMsg" role="status"></p>
     <div class="cta"><button class="primary" id="go">사진 찍기</button><button class="quiet" id="album">앨범에서 고르기</button></div>
@@ -29,7 +30,7 @@
 </main>
 
 <main id="shoot" hidden>
-  <div class="window" id="window"><div class="view"><video id="video" playsinline muted autoplay></video><canvas id="live" width="560" height="600"></canvas><div id="count" aria-live="assertive"></div><div id="flash"></div></div><p id="shootMsg" role="status"></p></div>
+  <div class="window" id="window"><div class="view"><video id="video" playsinline muted autoplay></video><canvas id="live"></canvas><div id="count" aria-live="assertive"></div><div id="flash"></div></div><p id="shootMsg" role="status"></p></div>
   <ol class="slots" id="slots" aria-label="찍은 사진"></ol>
   <div class="chips" data-looks role="group" aria-label="필터"></div>
   <div class="chips" id="timers" role="group" aria-label="타이머"></div>
@@ -41,6 +42,7 @@
   <section class="panel">
     <h2>사진이 나왔어요</h2>
     <fieldset><legend>필터</legend><div class="chips" data-looks></div></fieldset>
+    <fieldset><legend>모양</legend><div class="chips" data-layouts></div></fieldset>
     <fieldset><legend>프레임</legend><div class="frames" data-frames></div></fieldset>
     <fieldset><legend>사진 문구</legend><div class="texts"><label>제목<input id="title" maxlength="14" autocomplete="off" enterkeyhint="done"></label><label>아래<input id="caption" maxlength="20" autocomplete="off" enterkeyhint="done"></label></div></fieldset>
     <fieldset><legend>바꿀 사진 고르기</legend><div class="retakes" id="retakes"></div></fieldset>

@@ -1,9 +1,9 @@
 # 심심네컷
 
-폴라로이드 네 장으로 남기는 크리스마스 네컷 사진. 주소는 https://photo.simsimsimsim.com 입니다.
+사진 네 장으로 남기는 크리스마스 네컷 사진. 주소는 https://photo.simsimsimsim.com 입니다.
 
 - 정적 사이트입니다. 빌드 과정과 서버 코드가 없고, 사진은 브라우저 안에서만 처리합니다.
-- `public/frames.js`: 프레임 목록과 사진 자리 좌표, 합성
+- `public/frames.js`: 프레임 목록(`FRAMES`), 모양(`LAYOUTS`: 콜라주·격자·한 줄)과 사진 자리 좌표, 합성
 - `public/fx.js`: 필터와 보정(WebGL). 세기는 `LOOKS`의 숫자로 조절합니다.
 - `public/app.js`: 카메라, 타이머, 앨범, 저장
 - `public/frames/`: 사진 자리가 뚫린 프레임 이미지와 배경
