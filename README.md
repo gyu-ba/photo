@@ -10,6 +10,7 @@
 - `public/samples/`: 첫 화면 미리보기에 나오는 예시 사진 4장(560×600)
 - `art/`: 프레임 이미지를 만든 스크립트(Blender `bpy`, Pillow, cairocffi). 사이트 실행에는 필요 없습니다. 경로는 `/home/claude/v2` 기준입니다.
 - 카메라는 https 또는 localhost에서만 켜집니다.
+- 글꼴 파일을 바꾸면 `style.css`와 `index.html`의 `?v=` 값도 바꿔야 합니다. 안 바꾸면 브라우저가 최대 30일 동안 예전 글꼴을 씁니다.
 - 글꼴(Nanum Pen, Gowun Dodum)은 OFL 라이선스이며, 화면에 쓰는 글자만 남긴 파일입니다. 화면 문구에 새 글자를 넣으면 다시 만들어야 합니다. `display-full.woff2`는 사용자가 적는 사진 문구용 전체 글꼴이며 필요할 때만 불러옵니다.
 
 ## 로컬 실행

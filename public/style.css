@@ -1,6 +1,6 @@
-@font-face{font-family:"Nanum Pen";src:url(fonts/display.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Gowun Dodum";src:url(fonts/body.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Nanum Pen Full";src:url(fonts/display-full.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Nanum Pen";src:url(fonts/display.woff2?v=21bbca39) format("woff2");font-display:swap}
+@font-face{font-family:"Gowun Dodum";src:url(fonts/body.woff2?v=51cb7924) format("woff2");font-display:swap}
+@font-face{font-family:"Nanum Pen Full";src:url(fonts/display-full.woff2?v=84b90aea) format("woff2");font-display:swap}
 :root{--pr:.5625;--va:.9333;--paper:#f5ead3;--sunk:#e6d6b6;--ink:#43201b;--soft:#77544a;--berry:#96191f;--lamp:#f2bd62}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
