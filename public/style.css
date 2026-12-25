@@ -1,59 +1,64 @@
 @font-face{font-family:"Yeon Sung";src:url(fonts/display.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Gowun Dodum";src:url(fonts/body.woff2) format("woff2");font-display:swap}
-:root{--fir:#1c3829;--fir2:#2a4f3b;--lamp:#f2bd62;--paper:#f6e7c8;--berry:#ab2a2c;--night:#2a100d}
+:root{--paper:#f5ead3;--sunk:#e6d6b6;--ink:#43201b;--soft:#77544a;--berry:#96191f;--lamp:#f2bd62}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-html{background:var(--night)}
-body{min-height:100dvh;color:var(--paper);font:17px/1.6 "Gowun Dodum",sans-serif;background-color:#4d1c17;background-size:480px 320px;-webkit-tap-highlight-color:transparent}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 35%,rgba(255,178,88,.2),rgba(28,8,6,.62) 78%)}
-body{position:relative;z-index:0}
+html{background:#0d1610}
+body{position:relative;z-index:0;min-height:100dvh;color:var(--ink);font:17px/1.6 "Gowun Dodum",sans-serif;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url(frames/fir-bg.webp) center/cover}
+body[data-frame=scrap]::before{background-image:url(frames/scrap-bg.webp)}
+body::after{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 40%,rgba(10,14,8,.12),rgba(8,8,5,.62) 90%)}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
-#lights{position:absolute;inset:0 0 auto;height:60px;background-repeat:no-repeat;background-size:100% 60px;pointer-events:none}
-main{width:min(1040px,100%);margin:auto;padding:58px 18px calc(20px + env(safe-area-inset-bottom))}
-.split{display:grid;gap:22px;justify-items:center}
-#preview,#print{display:block;width:auto;max-width:100%;height:min(42dvh,560px);box-shadow:0 14px 34px rgba(15,3,2,.6)}
-#print{height:min(68dvh,820px);-webkit-touch-callout:default}
-.panel{width:100%;max-width:440px;padding:22px 20px;background:var(--fir);border:3px solid #13291d;border-radius:10px;box-shadow:inset 0 0 0 5px var(--fir),inset 0 0 0 7px #b98d4b,0 12px 26px rgba(15,3,2,.5)}
-h1,h2{font-family:"Yeon Sung",sans-serif;font-weight:400;line-height:1.1;text-align:center}
-h1{font-size:60px}h2{font-size:36px;margin-bottom:12px}
-.lead{text-align:center;margin:6px 0 14px}
-fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}
-legend{padding:0;margin-bottom:7px;color:#e3c690;font-size:15px}
+main{width:min(1040px,100%);margin:auto;padding:22px 18px calc(20px + env(safe-area-inset-bottom))}
+.split{display:grid;gap:20px;justify-items:center}
+#preview,#print{display:block;width:auto;max-width:100%;height:min(47dvh,600px);aspect-ratio:9/16;box-shadow:0 0 0 7px var(--paper),0 14px 34px rgba(5,5,0,.65)}
+#print{height:min(76dvh,860px);-webkit-touch-callout:default}
+.panel{width:100%;max-width:440px;padding:36px 20px 20px;background:url(frames/ribbon.webp) top/auto 16px repeat-x,var(--paper);border-radius:3px;box-shadow:0 12px 30px rgba(5,5,0,.55)}
+h1,h2{font-family:"Yeon Sung",sans-serif;font-weight:400;line-height:1.1;text-align:center;color:var(--berry)}
+h1{font-size:64px}h2{font-size:38px;margin-bottom:12px}
+.lead{text-align:center;margin:4px 0 14px}
+fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
+legend{padding:0;margin-bottom:7px;color:var(--soft);font-size:15px}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
-button:disabled{opacity:.45;cursor:default}
-.chips{display:flex;gap:8px}
-.chips button{flex:1;min-height:44px;padding:6px 4px;border-radius:6px;background:var(--fir2);font-size:16px;white-space:nowrap}
-.chips [aria-pressed=true]{background:var(--paper);color:#1c3829}
-.frames,.retakes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.frames button{padding:0;font-size:13px;line-height:1.35}
-.frames canvas{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:5px;margin-bottom:5px}
-.frames [aria-pressed=true] canvas{outline:3px solid var(--lamp);outline-offset:2px}
-.frames [aria-pressed=true]{color:var(--lamp)}
-.retakes button{padding:0;min-height:44px}.retakes canvas{display:block;width:100%;border-radius:4px;border:3px solid var(--paper)}
-.primary{min-height:54px;padding:8px 22px;border-radius:8px;background:var(--berry);color:#fff5e0;font:26px/1.2 "Yeon Sung",sans-serif;box-shadow:0 5px 0 #6b1518}
-.primary:active{transform:translateY(4px);box-shadow:0 1px 0 #6b1518}
+button:disabled{opacity:.5;cursor:default}
+.chips{display:flex;gap:6px}
+.chips button{flex:1;min-height:44px;padding:6px 2px;border-radius:4px;background:var(--sunk);font-size:16px;white-space:nowrap}
+.chips [aria-pressed=true]{background:var(--berry);color:#fff5e0}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.frames button{padding:0;font-size:15px}
+.frames img{display:block;width:100%;aspect-ratio:1.25;object-fit:cover;object-position:50% 8%;border-radius:3px;margin-bottom:6px;background:var(--sunk)}
+.frames [aria-pressed=true] img{outline:3px solid var(--berry);outline-offset:3px}
+.frames [aria-pressed=true]{color:var(--berry)}
+.retakes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.retakes button{padding:5px 5px 16px;background:#fffaf0;box-shadow:0 2px 6px rgba(60,30,10,.35)}.retakes canvas{display:block;width:100%}
+.primary{min-height:54px;padding:8px 22px;border-radius:5px;background:var(--berry);color:#fff5e0;font:26px/1.2 "Yeon Sung",sans-serif;box-shadow:0 4px 0 #5d0d13,0 10px 18px rgba(60,20,10,.3)}
+.primary:active{transform:translateY(3px);box-shadow:0 1px 0 #5d0d13}
 .quiet{min-height:48px;padding:6px 10px;font-size:16px;text-decoration:underline;text-underline-offset:5px}
 .cta{display:contents}.cta .primary{display:block;width:100%;position:sticky;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2}.cta .quiet{display:block;margin:12px auto 0}
-.fine,.note{font-size:14px;text-align:center}.fine{color:#c9d3bd;margin-top:4px}
-.note{min-height:0}.note:empty{display:none}#startMsg,#shootMsg{color:#ffdf9f;font-size:16px;margin-bottom:12px}
-#saveMsg{margin-top:6px;color:#c9d3bd}
+.fine,.note{font-size:14px;text-align:center;color:var(--soft)}.fine{margin-top:4px}
+.note:empty{display:none}#startMsg{color:var(--berry);font-size:16px;margin-bottom:12px}
+#saveMsg{margin-top:6px}
 
-#shoot{display:flex;flex-direction:column;align-items:center;gap:14px;min-height:100dvh;justify-content:center}
-.window{position:relative;overflow:hidden;aspect-ratio:var(--ar);width:min(100%,calc((100dvh - 330px)*var(--ar)));min-width:200px;background:#1b0c09;border:12px solid #f0e2c6;box-shadow:0 0 50px rgba(255,186,84,.5),0 12px 26px rgba(15,3,2,.55)}
-.window video{width:100%;height:100%;object-fit:cover;display:block}
-.window.mirror video{transform:scaleX(-1)}
+#shoot{display:flex;flex-direction:column;align-items:center;gap:11px;min-height:100dvh;justify-content:center;padding-block:14px}
+.window{width:min(100%,calc((100dvh - 390px)*.9333));min-width:210px;padding:13px 13px 0;background:var(--paper);box-shadow:0 14px 34px rgba(5,5,0,.65)}
+.view{position:relative;overflow:hidden;aspect-ratio:560/600;background:#2c2826}
+.view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.view canvas{position:absolute;inset:0;width:100%;height:100%}
+#shootMsg{min-height:50px;display:grid;place-items:center;text-align:center;font:21px/1.2 "Yeon Sung",sans-serif;padding:4px}
 #count{position:absolute;inset:0;display:grid;place-items:center;font:150px/1 "Yeon Sung",sans-serif;color:#fff6df;text-shadow:0 4px 22px rgba(40,10,0,.75);pointer-events:none}
 #flash{position:absolute;inset:0;background:#fffaf0;opacity:0;pointer-events:none}
 #flash.on{animation:flash .45s ease-out}@keyframes flash{0%{opacity:1}100%{opacity:0}}
-.slots{list-style:none;padding:0;display:flex;gap:10px}
-.slots li{height:58px;aspect-ratio:var(--ar);border:3px solid #e4d2ad;background:#2b130e}
-.slots li.now{border-color:var(--lamp);box-shadow:0 0 14px var(--lamp)}
-.slots canvas{width:100%;height:100%;display:block}
-#timers{width:min(300px,100%)}
-.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;width:min(480px,100%)}
-#shoot .chips button{background:#1c3829}#shoot .chips [aria-pressed=true]{background:var(--paper)}
-.out{animation:out 1.5s cubic-bezier(.3,.1,.2,1)}@keyframes out{from{clip-path:inset(0 0 100% 0);transform:translateY(-24px)}to{clip-path:inset(0);transform:none}}
-@media(min-width:860px){.split{grid-template-columns:1fr 440px;align-items:center;min-height:100dvh;gap:48px}#preview,#print{height:min(84dvh,820px)}}
-@media(max-width:380px){.bar .quiet{font-size:14px;padding:4px}.primary{padding:8px 16px}}
+.slots{list-style:none;padding:0;display:flex;gap:9px}
+.slots li{height:58px;width:48px;padding:4px 4px 11px;background:var(--paper)}
+.slots li.now{box-shadow:0 0 0 3px var(--lamp),0 0 16px var(--lamp)}
+.slots li:empty::before{content:"";display:block;height:100%;background:#3a332e}
+.slots canvas{width:100%;height:100%;display:block;object-fit:cover}
+#shoot .chips{width:min(420px,100%)}#shoot #timers{width:min(260px,100%)}
+#shoot .chips button{background:var(--paper)}#shoot .chips [aria-pressed=true]{background:var(--berry)}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;width:min(480px,100%);color:var(--paper);text-shadow:0 1px 5px #000}
+.bar .primary{text-shadow:none}
+.out{animation:out 1.5s cubic-bezier(.3,.1,.2,1)}@keyframes out{from{clip-path:inset(0 0 100% 0);transform:translateY(-24px)}to{clip-path:inset(-60px);transform:none}}
+@media(min-width:860px){.split{grid-template-columns:1fr 440px;align-items:center;min-height:100dvh;gap:48px}#preview,#print{height:min(86dvh,860px)}}
+@media(max-width:380px){.bar .quiet{font-size:14px;padding:4px}.primary{padding:8px 16px}.chips button{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.out,#flash.on{animation:none}#snow{display:none}}

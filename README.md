@@ -1,10 +1,13 @@
 # 빤지네컷
 
-빨간 벽돌집 창문 네 개에 담는 크리스마스 네컷 사진. 주소는 https://photo.simsimsimsim.com 입니다.
+폴라로이드 네 장으로 남기는 크리스마스 네컷 사진. 주소는 https://photo.simsimsimsim.com 입니다.
 
 - 정적 사이트입니다. 빌드 과정과 서버 코드가 없고, 사진은 브라우저 안에서만 처리합니다.
-- `public/frames.js`: 프레임 그림과 색감. 프레임은 `FRAMES`, 사진 위치는 `LAYOUTS`에 있습니다.
+- `public/frames.js`: 프레임 목록과 사진 자리 좌표, 합성
+- `public/fx.js`: 필터와 보정(WebGL). 세기는 `LOOKS`의 숫자로 조절합니다.
 - `public/app.js`: 카메라, 타이머, 앨범, 저장
+- `public/frames/`: 사진 자리가 뚫린 프레임 이미지와 배경
+- `art/`: 프레임 이미지를 만든 스크립트(Blender `bpy`, Pillow, cairocffi). 사이트 실행에는 필요 없습니다. 경로는 `/home/claude/v2` 기준입니다.
 - 카메라는 https 또는 localhost에서만 켜집니다.
 - 글꼴(Yeon Sung, Gowun Dodum)은 OFL 라이선스이며, 화면에 쓰는 글자만 남긴 파일입니다. 문구에 새 글자를 넣으면 글꼴 파일을 다시 만들어야 합니다.
 
