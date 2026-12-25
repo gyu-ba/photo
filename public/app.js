@@ -19,14 +19,16 @@ function chips(sel, items, key, on) {
 }
 function frameButtons() {
   document.querySelectorAll('[data-frames]').forEach(box => box.replaceChildren(...Object.entries(FRAMES).map(([k, f]) => {
-    const b = document.createElement('button'), i = new Image(); b.type = 'button'; b.dataset.k = k; i.src = `frames/${k}-thumb.webp`; i.alt = ''; b.append(i, f.name);
+    const b = document.createElement('button'), i = new Image(); b.type = 'button'; b.dataset.k = k; i.src = `frames/${k}-thumb.webp?v=2`; i.alt = ''; b.append(i, f.name);
     b.onclick = () => { S.frame = k; mark(); $('result').hidden ? preview() : develop(); }; return b;
   }))); mark();
 }
 const mark = () => { document.body.dataset.frame = S.frame; document.querySelectorAll('[data-frames] button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === S.frame)); };
 const offline = '프레임을 불러오지 못했어요. 연결을 확인하고 프레임을 다시 눌러 주세요.';
+// 첫 화면 미리보기에 넣는 예시 사진
+const samples = Promise.all([1, 2, 3, 4].map(async n => { const i = new Image(); i.src = `samples/${n}.webp`; await i.decode(); return i; })).catch(() => []);
 async function preview() {
-  const k = S.frame; try { const c = await compose({ frame: k, scale: .5, title: S.title, caption: S.caption }); if (k !== S.frame) return; const p = $('preview'); p.width = c.width; p.height = c.height; p.getContext('2d').drawImage(c, 0, 0); if ($('startMsg').textContent === offline) $('startMsg').textContent = ''; }
+  const k = S.frame; try { const c = await compose({ frame: k, shots: await samples, look: S.look, scale: .5, title: S.title, caption: S.caption }); if (k !== S.frame) return; const p = $('preview'); p.width = c.width; p.height = c.height; p.getContext('2d').drawImage(c, 0, 0); if ($('startMsg').textContent === offline) $('startMsg').textContent = ''; }
   catch { $('startMsg').textContent = offline; }
 }
 
