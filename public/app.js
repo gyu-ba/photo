@@ -1,5 +1,6 @@
 (() => {
 const { FRAMES, LAYOUTS, SIZES, compose, filter, mk, canFilter } = Booth, $ = id => document.getElementById(id);
+const KAKAO = /KAKAOTALK/i.test(navigator.userAgent), IN_APP = KAKAO || /Instagram|FBAN|FBAV|NAVER\(inapp|Line\//i.test(navigator.userAgent);
 const S = { layout: 'collage', frame: 'fir', look: canFilter() ? 'hearth' : 'none', shots: [], timer: 5, facing: 'user', source: 'camera', retake: null };
 const now = new Date(), date = `${now.getFullYear()}. ${now.getMonth() + 1}. ${now.getDate()}.`;
 const view = mk(1, 1); let mirror = true, raf = 0, lastLive = 0;
@@ -122,6 +123,7 @@ async function save() {
   if (!blob) return;
   const name = `심심네컷_${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}.jpg`, file = new File([blob], name, { type: 'image/jpeg' });
   if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  if (IN_APP) { $('saveMsg').textContent = KAKAO ? '카카오톡 안에서는 사진을 저장할 수 없어요. 지금 사진은 화면을 캡처해 두고, 다음에는 크롬이나 사파리에서 열어 주세요.' : '이 앱 안에서는 사진을 저장할 수 없어요. 지금 사진은 화면을 캡처해 두고, 다음에는 크롬이나 사파리에서 열어 주세요.'; $('saveMsg').classList.add('warn'); return; }
   const a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); $('saveMsg').textContent = '저장했어요. 파일이 안 보이면 사진을 길게 눌러 저장하세요.';
 }
 function reset() { S.shots = []; S.retake = null; blob = null; $('startMsg').textContent = ''; $('album').textContent = '앨범에서 고르기'; preview(); show('start'); }
@@ -149,6 +151,14 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
   const c = $('snow'), x = c.getContext('2d'); let W, H, last = 0; const size = () => { W = c.width = innerWidth; H = c.height = innerHeight; }; size(); addEventListener('resize', size);
   const fl = Array.from({ length: 38 }, () => ({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.2, p: Math.random() * 7 }));
   const tick = t => { requestAnimationFrame(tick); if (t - last < 33) return; const dt = Math.min(t - last, 100) / 1000; last = t; x.clearRect(0, 0, W, H); if (document.body.dataset.step === 'shoot') return; x.fillStyle = 'rgba(255,250,240,.7)'; for (const f of fl) { f.y += dt * f.r * .022; if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); } x.beginPath(); x.arc(f.x * W + Math.sin(t / 1800 + f.p) * 14, f.y * H, f.r, 0, 7); x.fill(); } }; requestAnimationFrame(tick);
+}
+// 앱 안의 브라우저는 페이지에서 만든 파일(blob)을 저장하지 못합니다. 카카오톡은 기본 브라우저로 바로 넘깁니다
+const outside = () => { location.href = `kakaotalk://web/openExternal?url=${encodeURIComponent(location.origin + location.pathname)}`; };
+if (IN_APP) {
+  $('inapp').hidden = false; $('outside').hidden = !KAKAO; $('outside').onclick = outside;
+  $('inappMsg').textContent = KAKAO ? '카카오톡 안에서는 사진을 저장할 수 없어요.' : '이 앱 안에서는 사진을 저장할 수 없어요. 메뉴에서 다른 브라우저로 열기를 눌러 주세요.';
+  let moved = true; try { moved = sessionStorage.getItem('moved'); sessionStorage.setItem('moved', '1'); } catch {}
+  if (KAKAO && !moved) { const go = () => setTimeout(outside, 300); document.readyState === 'complete' ? go() : addEventListener('load', go); }
 }
 // 글꼴이 있어야 프레임 글자가 제대로 그려집니다
 const boot = () => { chips('#timers', [[3, '3초'], [5, '5초'], [10, '10초']], 'timer'); chips('[data-layouts]', Object.entries(LAYOUTS).map(([k, l]) => [k, l.name]), 'layout', () => $('result').hidden ? preview() : develop()); looks(); preview(); };
